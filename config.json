@@ -1,0 +1,49 @@
+{
+  "executable": "build/cubesat_shield",
+  "threads": 4,
+  "physics_list": "FTFP_BERT_EMZ",
+  "production_cut_mm": 0.1,
+  "seed": 1234,
+  "output_csv": "results/dose_results.csv",
+
+  "geometry": {
+    "shield_material": "G4_Al",
+    "target_material": "G4_Si",
+    "cavity_radius_mm": 5.0,
+    "target_radius_mm": 2.0
+  },
+
+  "thicknesses_mm": [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0],
+
+  "mission_years": 2.0,
+
+  "sources": [
+    {
+      "label": "trapped_protons",
+      "particle": "proton",
+      "spectrum": "spectra/trapped_protons.csv",
+      "kind": "rate",
+      "events": 1000000,
+      "events_per_mm": 0
+    },
+    {
+      "label": "trapped_electrons",
+      "particle": "e-",
+      "spectrum": "spectra/trapped_electrons.csv",
+      "kind": "rate",
+      "events": 1000000,
+      "events_per_mm": 1000000
+    },
+    {
+      "label": "solar_protons",
+      "particle": "proton",
+      "spectrum": "spectra/solar_protons_mission.csv",
+      "kind": "fluence",
+      "events": 1000000,
+      "events_per_mm": 0
+    }
+  ],
+
+  "shieldose_csv": "spectra/shieldose2_reference.csv",
+  "dose_limit_krad": null
+}
