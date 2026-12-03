@@ -1,0 +1,28 @@
+# vis.mac — interactive view of the geometry and a few tracks.
+# Run from the build folder:  ./cubesat_shield
+# (On WSL, if OpenGL fails:  export QT_XCB_GL_INTEGRATION=xcb_glx  before starting.)
+
+/control/verbose 2
+/run/verbose 1
+
+/shield/cavityRadius 5 mm
+/shield/targetRadius 2 mm
+/shield/thickness 3 mm
+/run/initialize
+
+/source/particle proton
+/source/monoEnergy 50 MeV
+
+/vis/open
+/vis/viewer/set/autoRefresh false
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 60 30 deg
+/vis/viewer/set/style surface
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByCharge
+/vis/modeling/trajectories/drawByCharge-0/default/setDrawStepPts false
+/vis/scene/endOfEventAction accumulate 200
+/vis/scene/add/axes 0 0 0 10 mm
+/vis/viewer/set/autoRefresh true
+
+/run/beamOn 50

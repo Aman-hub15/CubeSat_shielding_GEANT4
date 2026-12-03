@@ -1,0 +1,32 @@
+# validation.mac — sanity check of geometry, source and dose normalisation.
+#
+# 100 MeV protons, no shield, 2 mm silicon sphere. High-energy protons cross the
+# small sphere almost in a straight line, so the dose per unit fluence must equal
+# the mass stopping power of silicon:
+#
+#     S/rho [MeV cm2/g] = D_per_primary [Gy] x 6.2415e9 [MeV/g per Gy] x pi R^2 [cm2]
+#
+# scripts/validate.py does this conversion; compare it with NIST PSTAR for silicon
+# at 100 MeV (electronic stopping power). Expect agreement within a few percent
+# (slightly low, because some delta electrons escape the small target).
+#
+# Run from the build folder:  ./cubesat_shield -m macros/validation.mac -t 4
+
+/control/verbose 1
+/run/verbose 1
+/run/printProgress 50000
+
+/shield/cavityRadius 5 mm
+/shield/targetRadius 2 mm
+/shield/thickness 0 mm
+/run/setCut 0.1 mm
+/run/initialize
+
+/random/setSeeds 12345 67890
+/source/particle proton
+/source/spectrum none
+/source/monoEnergy 100 MeV
+
+/output/file validation_results.csv
+/output/label validation_p100MeV
+/run/beamOn 500000
